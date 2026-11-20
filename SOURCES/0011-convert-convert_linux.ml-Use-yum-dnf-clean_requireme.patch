@@ -1,4 +1,4 @@
-From 785e1f1782025a7fdb79a5cb663a806294a73350 Mon Sep 17 00:00:00 2001
+From 949885eadf5db083d6ee3bd5182c7093d30bae82 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Fri, 7 Aug 2026 15:48:48 +0100
 Subject: [PATCH] convert/convert_linux.ml: Use yum/dnf

@@ -1,4 +1,4 @@
-From 684c30d5e634e8914a82031f1979a1d73e709da9 Mon Sep 17 00:00:00 2001
+From b73a5297ddd98ca6464e77e2de9ad7dd3f9433f5 Mon Sep 17 00:00:00 2001
 From: "Richard W.M. Jones" <rjones@redhat.com>
 Date: Tue, 11 Aug 2026 17:59:35 +0100
 Subject: [PATCH] common: update submodule

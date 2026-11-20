@@ -45,7 +45,7 @@ ExclusiveArch: x86_64
 Name:          virt-v2v
 Epoch:         1
 Version:       2.12.0
-Release:       5%{?dist}
+Release:       6%{?dist}
 Summary:       Convert a virtual machine to run on KVM
 
 License:       GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -88,6 +88,16 @@ Patch0020:     0020-lib-nbdkit.mli-Additional-documentation-caveats-for-.patch
 Patch0021:     0021-input-input_nfc.ml-Send-dump-plugin-output-to-stderr.patch
 Patch0022:     0022-RHEL-264744-Allow-nbd-connection-from-remote-hosts.patch
 Patch0023:     0023-i-libvirt-Add-io-nbd-tls-certificates-for-NBD-disks.patch
+Patch0024:     0024-common-update-submodule.patch
+Patch0025:     0025-convert-convert_windows.ml-Rename-Inject_virtio.IDE-.patch
+Patch0026:     0026-convert-Rename-type-used-to-store-block-driver-optio.patch
+Patch0027:     0027-tests-Add-tests-for-selinux-relabel-fhs-flag.patch
+Patch0028:     0028-convert-Remove-duplicate-module-type-name.patch
+Patch0029:     0029-convert-convert_windows.ml-Remove-info-in-front-of-d.patch
+Patch0030:     0030-windows-fix-NTFS-permissions-on-Drivers-VirtIO-direc.patch
+Patch0031:     0031-in-place-Remove-duplicate-documentation.patch
+Patch0032:     0032-convert-Make-filesystem-checks-optional-default-off.patch
+Patch0033:     0033-convert_windows-check-for-a-pending-reboot-in-the-64.patch
 
 BuildRequires: autoconf, automake, libtool
 BuildRequires: make
@@ -393,6 +403,19 @@ done
 
 
 %changelog
+* Thu Nov 05 2026 Richard W.M. Jones <rjones@redhat.com> - 1:2.12.0-6
+- Fix duplicate windows drivers directories with different cases
+- Fix unsafe permissions on drivers folder
+  resolves: RHEL-299809, RHEL-299805
+- Add --selinux-relabel-fhs option
+  resolves: RHEL-301544
+- Make filesystem checks optional
+  resolves: RHEL-301552
+- Fix pnputil pending-reboot check reading 32 bit registry view
+  resolves: RHEL-301658
+- Bound the retries of Windows firstboot script exiting with 249
+  resolves: RHEL-301659
+
 * Mon Oct 05 2026 Richard W.M. Jones <rjones@redhat.com> - 1:2.12.0-5
 - -i libvirtxml: Add -io nbd-tls-certificates for NBD disks
   resolves: RHEL-276239
