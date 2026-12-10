@@ -45,7 +45,7 @@ ExclusiveArch: x86_64
 Name:          virt-v2v
 Epoch:         1
 Version:       2.12.0
-Release:       6%{?dist}
+Release:       7%{?dist}
 Summary:       Convert a virtual machine to run on KVM
 
 License:       GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -98,6 +98,7 @@ Patch0030:     0030-windows-fix-NTFS-permissions-on-Drivers-VirtIO-direc.patch
 Patch0031:     0031-in-place-Remove-duplicate-documentation.patch
 Patch0032:     0032-convert-Make-filesystem-checks-optional-default-off.patch
 Patch0033:     0033-convert_windows-check-for-a-pending-reboot-in-the-64.patch
+Patch0034:     0034-common-mldrivers-firmware-ignore-EFI-partition-if-FS.patch
 
 BuildRequires: autoconf, automake, libtool
 BuildRequires: make
@@ -403,6 +404,10 @@ done
 
 
 %changelog
+* Tue Dec 08 2026 Richard W.M. Jones <rjones@redhat.com> - 1:2.12.0-7
+- Ignore EFI system partition if filesystem is not FAT or VFAT
+  resolves: RHEL-327205
+
 * Thu Nov 05 2026 Richard W.M. Jones <rjones@redhat.com> - 1:2.12.0-6
 - Fix duplicate windows drivers directories with different cases
 - Fix unsafe permissions on drivers folder
